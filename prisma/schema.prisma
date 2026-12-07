@@ -12,15 +12,14 @@ datasource db {
   provider = "postgresql"
 }
 
-
 model ProdutoQuimico {
-  id                   String   @id @default(uuid())
+  id                   String @id @default(uuid())
   nome                 String
-  descricao            String   @default("")
+  descricao            String @default("")
   numeroONU            String
   classeRisco          String
-  grupoCompatibilidade String   @default("")
-  status               String   @default("ATIVO")
+  grupoCompatibilidade String @default("")
+  status               String @default("ATIVO")
 
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
@@ -30,16 +29,15 @@ model ProdutoQuimico {
   @@map("produtos_quimicos")
 }
 
-
 model CargaQuimica {
-  id     String @id @default(uuid())
-  status String @default("REGISTRADA")
-  codigo String @default("")
-  origem String @default("")
-  destino String @default("")
-  responsavelTecnico String @default("")
-  documentacaoObrigatoria String @default("")
-  dataEntrada DateTime @default(now())
+  id                      String   @id @default(uuid())
+  status                  String   @default("REGISTRADA")
+  codigo                  String   @default("")
+  origem                  String   @default("")
+  destino                 String   @default("")
+  responsavelTecnico      String   @default("")
+  documentacaoObrigatoria String   @default("")
+  dataEntrada             DateTime @default(now())
 
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
@@ -95,4 +93,21 @@ model Documento {
   @@map("documentos")
 }
 
+enum PerfilUsuario {
+  ADMINISTRADOR
+  OPERADOR
+  DESPACHANTE
+}
 
+model Usuario {
+  id           String        @id @default(uuid())
+  nome         String
+  email        String
+  login        String        @unique
+  senhaHash    String
+  perfil       PerfilUsuario
+  criadoEm     DateTime      @default(now())
+  atualizadoEm DateTime      @updatedAt
+
+  @@map("usuarios")
+}

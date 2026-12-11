@@ -1,6 +1,10 @@
 # QuimiPort
 
-**FIAP Full Stack Development · Tech Challenge, Phase 2 · Completed academic deliverable**
+![QuimiPort — Chemical cargo management API](docs/portfolio-banner.svg)
+
+![TypeScript](https://img.shields.io/badge/TypeScript-245A9C?style=flat-square&logo=typescript&logoColor=white) ![Fastify](https://img.shields.io/badge/Fastify-242437?style=flat-square&logo=fastify&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-2D527C?style=flat-square&logo=postgresql&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-433475?style=flat-square&logo=prisma&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-205F9C?style=flat-square&logo=docker&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-38523D?style=flat-square&logo=vitest&logoColor=white) ![In active development](https://img.shields.io/badge/In%20active%20development-553E83?style=flat-square)
+
+**FIAP Full Stack Development · Tech Challenge, Phase 2 · In active development**
 
 QuimiPort is a REST API for tracking chemical cargo in a port. It manages products, cargo items, documentation and inspections, and applies rules for release, blocking, movement, completion and cancellation.
 

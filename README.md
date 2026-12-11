@@ -1,5 +1,58 @@
 # QuimiPort
 
+**FIAP Full Stack Development · Tech Challenge, Phase 2 · Completed academic deliverable**
+
+QuimiPort is a REST API for tracking chemical cargo in a port. It manages products, cargo items, documentation and inspections, and applies rules for release, blocking, movement, completion and cancellation.
+
+**Stack:** TypeScript · Node.js 24 · Fastify · PostgreSQL 17 · Prisma 7 · Docker Compose · Vitest
+
+## Run locally
+
+With Git and Docker Compose installed:
+
+```bash
+git clone https://github.com/jhCarneiro/quimiport.git
+cd quimiport
+docker compose up --build -d
+curl --fail http://localhost:3000/health
+```
+
+Open [Swagger UI](http://localhost:3000/docs) to browse schemas and execute requests. Run `docker compose down` to stop the services.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    HTTP[Fastify routes and controllers] --> UseCases[Application use cases]
+    UseCases --> Domain[Domain model and lifecycle rules]
+    UseCases --> Contracts[Repository interfaces]
+    Prisma[Prisma adapters] -. implement .-> Contracts
+    Prisma --> SQL[PostgreSQL]
+```
+
+[Architecture notes](docs/04-arquitetura.md) · [Domain diagram](docs/diagrams/Diagrama_DDD.png) · [Cargo lifecycle](docs/diagrams/Diagrama_status-flow.png)
+
+## API examples
+
+| Method and route | Purpose |
+| --- | --- |
+| `GET /health` | Check the HTTP service |
+| `GET /produtos-quimicos` | List chemical products |
+| `POST /produtos-quimicos` | Register a product |
+| `GET /cargas-quimicas` | List cargo records |
+| `POST /cargas-quimicas` | Register cargo with an active product ID |
+| `PATCH /cargas-quimicas/:id/transicionar` | Apply a lifecycle transition |
+
+```bash
+curl --fail http://localhost:3000/produtos-quimicos
+curl --fail http://localhost:3000/cargas-quimicas
+```
+
+The full endpoint list, payload examples and test commands are in the original Portuguese guide below. The project records 131 passing unit and HTTP tests and five passing PostgreSQL integration tests from local validation. Live CI results are available in [GitHub Actions](https://github.com/jhCarneiro/quimiport/actions).
+
+<details>
+<summary>Portuguese guide, full API reference and test setup</summary>
+
 **Sistema de Gerenciamento de Cargas Químicas em Ambiente Portuário**
 
 Projeto desenvolvido individualmente para o **Tech Challenge — Fase 2**, da Pós-Tech em Full Stack Development da FIAP.
@@ -569,3 +622,5 @@ Projeto desenvolvido individualmente para o Tech Challenge — Fase 2 da Pós-Te
 ---
 
 **QuimiPort — Gerenciamento de Cargas Químicas com rastreabilidade e segurança operacional.**
+
+</details>

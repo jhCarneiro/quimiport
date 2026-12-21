@@ -27,7 +27,7 @@ export class InMemoryUsuarioRepository implements UsuarioRepository {
     );
 
     if (usuarioExistente) {
-      throw new Error("Usuário não encontrado.");
+      throw new Error("Usuário já cadastrado.");
     }
 
     this.usuarios.push(this.copiarUsuario(usuario));
@@ -64,8 +64,8 @@ export class InMemoryUsuarioRepository implements UsuarioRepository {
     const inicio = (filtros.pagina - 1) * filtros.limite;
     const fim = inicio + filtros.limite;
     const usuarios = usuariosFiltrados
-    .slice(inicio, fim)
-    .map(usuario => this.copiarUsuario(usuario));
+      .slice(inicio, fim)
+      .map((usuario) => this.copiarUsuario(usuario));
 
     return { usuarios, total };
   }
@@ -74,7 +74,7 @@ export class InMemoryUsuarioRepository implements UsuarioRepository {
     const indice = this.usuarios.findIndex((item) => item.id === usuario.id);
 
     if (indice === -1) {
-      throw new Error("Usuários não encontrado");
+      throw new Error("Usuário não encontrado.");
     }
 
     const loginDuplicado = this.usuarios.some(
@@ -82,7 +82,7 @@ export class InMemoryUsuarioRepository implements UsuarioRepository {
     );
 
     if (loginDuplicado) {
-      throw new Error("Login já cadastrado");
+      throw new Error("Login já cadastrado.");
     }
 
     this.usuarios[indice] = this.copiarUsuario(usuario);
@@ -92,7 +92,7 @@ export class InMemoryUsuarioRepository implements UsuarioRepository {
     const indice = this.usuarios.findIndex((item) => item.id === id);
 
     if (indice === -1) {
-      throw new Error("Usuário não cadastrado");
+      throw new Error("Usuário não encontrado.");
     }
 
     this.usuarios.splice(indice, 1);
